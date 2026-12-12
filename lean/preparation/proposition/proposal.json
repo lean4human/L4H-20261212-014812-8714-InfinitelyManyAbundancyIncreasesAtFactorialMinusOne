@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $m$, let $\\sigma(m)$ be the sum of its positive divisors and set $h(m)=\\frac{\\sigma(m)}{m}$.",
+      "id": "abundancy-index",
+      "lean_fragment": "let h : ℕ → ℝ := fun m =>\n    Finset.sum (Nat.divisors m) (fun d => (d : ℝ)) / (m : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every nonnegative integer $N$ there is an integer $n\\ge\\max\\{2,N\\}$ such that",
+      "id": "unbounded-witness",
+      "lean_fragment": "∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧ 2 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bound $n\\ge 2$ keeps both factorials minus one in the positive integers.",
+      "id": "positive-inputs",
+      "lean_fragment": "2 ≤ n ∧\n    h (Nat.factorial n - 1) < h (Nat.factorial (n + 1) - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that\n\n$$h(n!-1)<h((n+1)!-1).$$",
+      "id": "strict-successive-increase",
+      "lean_fragment": "h (Nat.factorial n - 1) < h (Nat.factorial (n + 1) - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-44bd932669ca85d7e121920797365ad71a256a97",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the full conjecture by requiring a strict increase at or above every prescribed lower bound. The witness index is at least two, so both abundancy indices are evaluated at positive integers.",
+      "credit": "Joshua Zelinsky states Conjecture Thirty-Three in Section Three on page sixteen of On the Small Prime Factors of a Non-Deficient Number, published in Integers in twenty twenty-three. His Theorem Twenty-Nine on page fifteen supplies the convergence result.",
+      "motivation": "The abundancy indices of factorials minus one converge to one. Zelinsky asks whether adjacent terms still increase strictly at arbitrarily large indices.",
+      "statement": "For each positive integer $m$, let $\\sigma(m)$ be the sum of its positive divisors and set $h(m)=\\frac{\\sigma(m)}{m}$. The conjecture asserts that for every nonnegative integer $N$ there is an integer $n\\ge\\max\\{2,N\\}$ such that\n\n$$h(n!-1)<h((n+1)!-1).$$",
+      "title": "Zelinsky’s Conjecture 33 on infinitely many abundancy increases for factorials minus one"
+    },
+    "zh": {
+      "contribution": "冻结命题要求对每个指定下界，都能在该下界及其后的指标中找到相邻两项严格上升的位置。见证指标至少为二，保证两个丰度指数的自变量均为正整数。",
+      "credit": "约书亚·泽林斯基在二〇二三年发表于 Integers 的《论非亏数的小素因子》第三节第十六页提出猜想三十三。该文第十五页的定理二十九给出所用的收敛背景。",
+      "motivation": "阶乘减一的丰度指数序列收敛到一。泽林斯基关心的是，在任意大的指标处，相邻两项是否仍会出现严格上升。",
+      "statement": "对每个正整数 $m$，记 $\\sigma(m)$ 为其所有正因数之和，并定义 $h(m)=\\frac{\\sigma(m)}{m}$。猜想断言，对每个非负整数 $N$，都存在整数 $n\\ge\\max\\{2,N\\}$ 使得\n\n$$h(n!-1)<h((n+1)!-1).$$",
+      "title": "阶乘减一的丰度指数无穷多次严格上升（泽林斯基猜想三十三）"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-014812-8714-InfinitelyManyAbundancyIncreasesAtFactorialMinusOne",
+  "review_scope": {
+    "boundary_cases": "At indices zero and one the first factorial minus one equals zero. The witness lower bound excludes both and includes index two, where the first argument equals one.",
+    "correspondence": {
+      "conclusion": "For every natural number threshold there exists a natural number at or above that threshold whose factorial-minus-one index is strictly smaller than its successor’s index.",
+      "correspondence": "The two weak lower bounds in Lean express the bilingual maximum bound. The real quotient and strict comparison apply to the same consecutive factorial-minus-one values used to define Zelinsky’s sequence.",
+      "definitions": "Page one defines the sum of positive divisors, page two divides that sum by its positive integer argument, and page sixteen evaluates the resulting index at factorials minus one.",
+      "hypotheses": "The witnesses can be required to be at least two, since arbitrarily large witnesses survive deletion of the initial indices. This ensures both factorials minus one are positive.",
+      "reviewer": "site-review-PCrTGrjV33-veGi1Fk9yMo-kt-f2QKHdbc9WLkNrvos",
+      "scope": "The frozen proposition captures Conjecture Thirty-Three in full. The separate question about natural densities belongs to page seventeen, where the paper introduces the sets of strict-increase indices.",
+      "source_statement": "In Section Three on page sixteen, Zelinsky conjectures that the factorial-minus-one abundancy index increases strictly from an index to its successor at arbitrarily large indices."
+    },
+    "dependencies": "The frozen proposition imports Mathlib for natural factorials, the finite set of positive divisors, finite summation, and ordered real arithmetic. Theorem Twenty-Nine is cited as mathematical context.",
+    "domains": "The bounds and witnesses range over natural numbers, the function arguments used in the comparison are positive natural numbers, and the abundancy indices are real numbers.",
+    "nonvacuity": "Every natural threshold requires an actual witness satisfying two lower bounds and a strict inequality. The lower bounds are attainable for any threshold and leave the strict inequality as the substantive obligation.",
+    "preparer": "site-publication-44bd932669ca85d7e121920797365ad71a256a97",
+    "reviewer": "site-review-PCrTGrjV33-veGi1Fk9yMo-kt-f2QKHdbc9WLkNrvos",
+    "source_sha256": "ffcf6960c6601078f97a9cd4db3ebd186b900d3aeb0cfd5536b16b1eaab80312",
+    "target_digest": "6004e089ae6801d75ffeeddc964e953b8bec5c6a17228be8060f5c9f111d18d0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joshua Zelinsky"
+    ],
+    "locator": "Section Three, Conjecture Thirty-Three on page sixteen. The factorial sequence is defined in the preceding discussion. The divisor sum and abundancy index are defined on pages one and two, respectively.",
+    "path": "README.md",
+    "prior_credit": "Joshua Zelinsky posed Conjecture Thirty-Three in the cited paper. His Theorem Twenty-Nine establishes convergence of the abundancy index along factorials minus one.",
+    "revision": "44bd932669ca85d7e121920797365ad71a256a97",
+    "sha256": "ffcf6960c6601078f97a9cd4db3ebd186b900d3aeb0cfd5536b16b1eaab80312"
+  },
+  "source_digest": "ffcf6960c6601078f97a9cd4db3ebd186b900d3aeb0cfd5536b16b1eaab80312",
+  "sources": {
+    "README.md": {
+      "sha256": "ffcf6960c6601078f97a9cd4db3ebd186b900d3aeb0cfd5536b16b1eaab80312"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let h : ℕ → ℝ := fun m =>\n    Finset.sum (Nat.divisors m) (fun d => (d : ℝ)) / (m : ℝ)\n  ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧ 2 ≤ n ∧\n    h (Nat.factorial n - 1) < h (Nat.factorial (n + 1) - 1)\n",
+    "state": "preparing",
+    "target_digest": "6004e089ae6801d75ffeeddc964e953b8bec5c6a17228be8060f5c9f111d18d0"
+  },
+  "target_id": "proposition"
+}
