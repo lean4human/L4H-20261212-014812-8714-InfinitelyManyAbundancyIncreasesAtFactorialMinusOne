@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At input one the divisor sum and the resulting index both equal one. The witness restriction keeps input zero outside the comparison.",
+      "clause": "abundancy-index",
+      "conclusion": "Dividing the real divisor sum by the real cast of the argument gives the abundancy index in the paper, with its usual fractional values.",
+      "definitions": "For positive input the natural divisor finset contains each positive divisor exactly once. Casting each divisor to the reals preserves its value and summing yields the real divisor sum.",
+      "dependencies": "Mathlib supplies the divisor finset, the casts, finite summation and real division used in the Lean definition.",
+      "hypotheses": "The witness bound makes each factorial at least two before subtraction. The denominator is therefore positive for each call to the index.",
+      "nonvacuity": "Each positive input has at least the divisor one. The finite sum and the quotient are well defined at both arguments appearing in the target.",
+      "quantifiers": "The manuscript defines the index for each positive integer. For every threshold and its witness, Lean evaluates the definition at the two positive arguments selected by the witness.",
+      "scope_and_credit": "Zelinsky defines the positive divisor sum on page one and the abundancy index on page two. The factorial-minus-one sequence on page sixteen uses that same index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For thresholds zero and one the size bound of two applies. For a threshold at least two, meeting the threshold supplies the size bound as well.",
+      "clause": "unbounded-witness",
+      "conclusion": "Each prescribed threshold must be met or exceeded by a witness that satisfies the strict increase condition. This makes the set of increase indices unbounded in the natural numbers.",
+      "definitions": "The maximum bound in the bilingual manuscript means that the witness is at least both the threshold and two, exactly the two lower bounds in Lean.",
+      "dependencies": "The equivalence between the two lower bounds and a maximum bound uses only the order of the natural numbers.",
+      "hypotheses": "All nonnegative thresholds are included. A witness satisfying the displayed minimum size is automatically in the natural-number domain even when described in the manuscript as an integer.",
+      "nonvacuity": "The universal quantifier creates a witness obligation at every natural threshold, including thresholds above all indices in any finite collection.",
+      "quantifiers": "For each natural threshold Lean requires a natural witness at or above it. Increasing any prescribed threshold past a given index also yields the strict beyond-that-index reading of arbitrarily large.",
+      "scope_and_credit": "The unbounded quantifier is anchored in Zelinsky’s phrase “There are arbitrarily large n” in Conjecture Thirty-Three on page sixteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index two the arguments are one and five. At indices zero and one the first argument is zero, so those indices fall outside the positive domain.",
+      "clause": "positive-inputs",
+      "conclusion": "The two well-defined positive inputs enter the same strict comparison for each witness. Restricting to the indices at least two preserves unboundedness.",
+      "definitions": "The first argument is the factorial of the witness minus one. The other is the factorial of its successor minus one. Both are positive natural numbers for every allowed witness.",
+      "dependencies": "Natural factorial and subtraction come from Mathlib. Each applicable factorial is at least two, so natural subtraction by one agrees with ordinary subtraction.",
+      "hypotheses": "The source defines abundancy using division by a positive integer. The lower bound ensures that both arguments of the comparison lie in this domain.",
+      "nonvacuity": "For any threshold there are indices at least as large as both that threshold and two. The separate inequality still determines which such indices are witnesses.",
+      "quantifiers": "The lower bound of two is conjoined with the other conditions on each existential witness, inside the universal quantifier over natural thresholds.",
+      "scope_and_credit": "The lower bound is the domain convention for the page two abundancy definition combined with the sequence on page sixteen. It preserves the scope of Zelinsky’s assertion about arbitrarily large indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound includes index two and all larger indices. The strict inequality excludes ties, as in the original printed comparison.",
+      "clause": "strict-successive-increase",
+      "conclusion": "The term at the witness is on the left of a strict less-than sign, exactly as in Conjecture Thirty-Three. The term at the next index is on the right.",
+      "definitions": "Substituting the page sixteen definition of the sequence into the printed inequality yields the two factorial-minus-one arguments in the Lean comparison.",
+      "dependencies": "This comparison uses the ordinary strict order on the real abundancy indices and natural factorials, as implemented by Mathlib.",
+      "hypotheses": "Both index bounds apply to the same witness. Its successor in the right argument is formed before the factorial, and subtracting one from either factorial yields a positive input.",
+      "nonvacuity": "Convergence to one leaves the signs of successive differences to be determined. The request still requires strict increases at an unbounded set of indices.",
+      "quantifiers": "For each natural threshold the existential witness must satisfy the strict comparison at that witness and its immediate successor.",
+      "scope_and_credit": "Joshua Zelinsky poses the strict adjacent comparison for the sequence B on page sixteen of the cited journal article. The natural-density question has its own formulation on page seventeen.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "60ce7cb7e1f3d1f39e5391c7b89ea4fd542789ddf1db5cfa70bfa9da8955c3af",
+  "repository": "lean4human/L4H-20261212-014812-8714-InfinitelyManyAbundancyIncreasesAtFactorialMinusOne",
+  "reviewer_operation": "site-review-PCrTGrjV33-veGi1Fk9yMo-kt-f2QKHdbc9WLkNrvos",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete numbered conjecture on page sixteen requires arbitrarily large witnesses to a strict increase between two adjacent values of the sequence B. The preceding definition expresses B using factorials minus one and the abundancy index, whose divisor sum and quotient are defined on pages one and two. The four clauses cover that definition, arbitrary natural thresholds, the witness bound that keeps both arguments positive, and the strict comparison with the immediate successor. A finite restriction on the first allowable index preserves the original assertion.",
+  "source_digest": "ffcf6960c6601078f97a9cd4db3ebd186b900d3aeb0cfd5536b16b1eaab80312",
+  "target_id": "proposition"
+}
