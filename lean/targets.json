@@ -24,6 +24,30 @@
           "value": "阶乘减一的丰度指数序列收敛到一。这一猜想问的是，无论指标取到多大，其后是否还会有相邻两项严格上升。"
         }
       },
+      "review": {
+        "boundary_cases": "At indices zero and one the first factorial minus one equals zero. The witness lower bound excludes both and includes index two, where the first argument equals one.",
+        "correspondence": {
+          "conclusion": "For every natural number threshold there exists a natural number at or above that threshold whose factorial-minus-one index is strictly smaller than its successor’s index.",
+          "correspondence": "The two weak lower bounds in Lean express the bilingual maximum bound. The real quotient and strict comparison apply to the same consecutive factorial-minus-one values used to define Zelinsky’s sequence.",
+          "definitions": "Page one defines the sum of positive divisors, page two divides that sum by its positive integer argument, and page sixteen evaluates the resulting index at factorials minus one.",
+          "hypotheses": "The witnesses can be required to be at least two, since arbitrarily large witnesses survive deletion of the initial indices. This ensures both factorials minus one are positive.",
+          "reviewer": "site-review-PCrTGrjV33-veGi1Fk9yMo-kt-f2QKHdbc9WLkNrvos",
+          "scope": "The frozen proposition captures Conjecture Thirty-Three in full. The separate question about natural densities belongs to page seventeen, where the paper introduces the sets of strict-increase indices.",
+          "source_statement": "In Section Three on page sixteen, Zelinsky conjectures that the factorial-minus-one abundancy index increases strictly from an index to its successor at arbitrarily large indices."
+        },
+        "dependencies": "The frozen proposition imports Mathlib for natural factorials, the finite set of positive divisors, finite summation, and ordered real arithmetic. Theorem Twenty-Nine is cited as mathematical context.",
+        "domains": "The bounds and witnesses range over natural numbers, the function arguments used in the comparison are positive natural numbers, and the abundancy indices are real numbers.",
+        "evidence": {
+          "audit_sha256": "9c7b6f6a60a02e9924c7f2f1c4d87a4f33b69aa6cdfe28a9211bf308c68e4225",
+          "owner_pull_request": 1,
+          "proposal_sha256": "60ce7cb7e1f3d1f39e5391c7b89ea4fd542789ddf1db5cfa70bfa9da8955c3af"
+        },
+        "nonvacuity": "Every natural threshold requires an actual witness satisfying two lower bounds and a strict inequality. The lower bounds are attainable for any threshold and leave the strict inequality as the substantive obligation.",
+        "preparer": "site-publication-44bd932669ca85d7e121920797365ad71a256a97",
+        "reviewer": "site-review-PCrTGrjV33-veGi1Fk9yMo-kt-f2QKHdbc9WLkNrvos",
+        "source_sha256": "ffcf6960c6601078f97a9cd4db3ebd186b900d3aeb0cfd5536b16b1eaab80312",
+        "target_digest": "6004e089ae6801d75ffeeddc964e953b8bec5c6a17228be8060f5c9f111d18d0"
+      },
       "source": {
         "authors": [
           "Joshua Zelinsky"
@@ -34,7 +58,7 @@
         "revision": "44bd932669ca85d7e121920797365ad71a256a97",
         "sha256": "ffcf6960c6601078f97a9cd4db3ebd186b900d3aeb0cfd5536b16b1eaab80312"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6004e089ae6801d75ffeeddc964e953b8bec5c6a17228be8060f5c9f111d18d0"
     }
   }
