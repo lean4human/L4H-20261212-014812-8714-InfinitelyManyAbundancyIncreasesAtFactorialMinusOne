@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-014812-8714-InfinitelyManyAbundancyIncreasesAtFactorialMinusOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $m$, let $\\sigma(m)$ be the sum of its positive divisors and set $h(m)=\\frac{\\sigma(m)}{m}$. The conjecture asserts that for every nonnegative integer $N$ there is an integer $n\\ge\\max\\{2,N\\}$ such that\n\n$$h(n!-1)<h((n+1)!-1).$$",
+          "title": "Zelinsky’s Conjecture 33 on infinitely many abundancy increases for factorials minus one",
+          "value": "The conjecture asks whether strict increases recur arbitrarily far along the sequence of abundancy indices of factorials minus one, which converges to one."
+        },
+        "zh": {
+          "statement": "对每个正整数 $m$，记 $\\sigma(m)$ 为其所有正因数之和，并定义 $h(m)=\\frac{\\sigma(m)}{m}$。猜想断言，对每个非负整数 $N$，都存在整数 $n\\ge\\max\\{2,N\\}$ 使得\n\n$$h(n!-1)<h((n+1)!-1).$$",
+          "title": "阶乘减一的丰度指数无穷多次严格上升（泽林斯基猜想三十三）",
+          "value": "阶乘减一的丰度指数序列收敛到一。这一猜想问的是，无论指标取到多大，其后是否还会有相邻两项严格上升。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joshua Zelinsky"
+        ],
+        "locator": "Section Three, Conjecture Thirty-Three on page sixteen. The factorial sequence is defined in the preceding discussion. The divisor sum and abundancy index are defined on pages one and two, respectively.",
+        "path": "README.md",
+        "prior_credit": "Joshua Zelinsky posed Conjecture Thirty-Three in the cited paper. His Theorem Twenty-Nine establishes convergence of the abundancy index along factorials minus one.",
+        "revision": "44bd932669ca85d7e121920797365ad71a256a97",
+        "sha256": "ffcf6960c6601078f97a9cd4db3ebd186b900d3aeb0cfd5536b16b1eaab80312"
+      },
+      "state": "preparing",
+      "target_digest": "6004e089ae6801d75ffeeddc964e953b8bec5c6a17228be8060f5c9f111d18d0"
+    }
+  }
 }
